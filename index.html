@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Notepad</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
+    h1 { color: #0f3d3e; }
+    h2 { color: #115e59; margin-top: 28px; }
+    .card { background: #f3f4f6; border-radius: 12px; padding: 18px 20px; margin: 20px 0; }
+    a { color: #0f766e; font-weight: 600; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <h1>Secure Notepad</h1>
+  <p>
+    <strong>Secure Notepad</strong> is an offline-first encrypted Android notes application designed to protect your personal notes directly on your device.
+  </p>
+
+  <div class="card">
+    <h2>Key Features</h2>
+    <ul>
+      <li><strong>On-Device Encryption:</strong> Notes are stored locally in an encrypted database on your Android device.</li>
+      <li><strong>Encrypted Google Drive Backup (Optional):</strong> Users can optionally connect their personal Google Drive account to back up and restore encrypted vault snapshots (<code>.enc</code> files encrypted with AES-256-GCM before leaving the device).</li>
+      <li><strong>Zero Developer Servers:</strong> The developer does not host servers or store copies of your notes, passwords, or backup files.</li>
+    </ul>
+  </div>
+
+  <h2>Why Does the App Request Google Drive Access?</h2>
+  <p>
+    When you choose to enable Google Drive backup, the app requests only the limited <code>https://www.googleapis.com/auth/drive.file</code> permission.
+    This allows the app to create and access solely its own backup folder (<strong>"Secure Notepad Backups"</strong>) and the encrypted backup files it creates in your personal Google Drive.
+    It cannot view, read, modify, or delete any other files in your Google Drive, and it never requests access to your email messages or personal contacts.
+  </p>
+
+  <h2>Legal &amp; Support</h2>
+  <p>
+    <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="./terms.html">Terms of Use &amp; Disclaimer</a><br />
+    Support &amp; Inquiries: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
+  </p>
+
+  <footer>
+    &copy; 2026 Secure Notepad. All rights reserved.
+  </footer>
+</body>
+</html>
