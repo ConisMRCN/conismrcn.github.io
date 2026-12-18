@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Source Licenses &amp; Credits — Secure Notepad</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
+    h1 { color: #0f3d3e; margin-top: 12px; }
+    h2 { color: #115e59; margin-top: 28px; margin-bottom: 10px; }
+    h3 { color: #0f3d3e; margin: 0 0 6px 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .back-link { display: inline-block; margin-bottom: 8px; font-size: 0.95rem; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .card { background: #f3f4f6; border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+    .badge { background: #ccfbf1; color: #115e59; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .badge-neutral { background: #e5e7eb; color: #374151; }
+    .meta { font-size: 0.92rem; color: #4b5563; margin: 4px 0 12px 0; }
+    pre {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #374151;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      margin: 12px 0 0 0;
+    }
+    ul { margin: 8px 0 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code { font-size: 0.88em; background: #e5e7eb; padding: 1px 5px; border-radius: 4px; }
+    a { color: #0f766e; font-weight: 600; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="./index.html">&larr; Back to Secure Notepad</a>
+  <h1>Open Source Licenses &amp; Credits</h1>
+  <p>
+    <strong>Secure Notepad</strong> makes use of the following open-source software and third-party components in its Android release build.
+    We are grateful to the maintainers and contributors of these projects. Each component remains the property of its respective copyright holder and is governed by its own license terms.
+  </p>
+
+  <h2>Database &amp; Encryption</h2>
+
+  <div class="card">
+    <h3>
+      SQLCipher for Android (Community Edition)
+      <span class="badge">BSD-3-Clause</span>
+    </h3>
+    <p class="meta">
+      Package: <code>net.zetetic:sqlcipher-android</code> &nbsp;&bull;&nbsp;
+      <a href="https://www.zetetic.net/sqlcipher/" target="_blank" rel="noopener noreferrer">zetetic.net/sqlcipher</a>
+    </p>
+    <p>Used for local AES-256 full-database encryption of the SQLite vault on your device.</p>
+    <pre>Copyright (c) 2008-2026, ZETETIC LLC
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the ZETETIC LLC nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY ZETETIC LLC ''AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL ZETETIC LLC BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+  </div>
+
+  <div class="card">
+    <h3>
+      SQLite
+      <span class="badge">Public Domain</span>
+    </h3>
+    <p class="meta">
+      Underlying database engine bundled via SQLCipher &nbsp;&bull;&nbsp;
+      <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">sqlite.org/copyright</a>
+    </p>
+    <p>SQLite source code is dedicated to the public domain by its authors.</p>
+  </div>
+
+  <div class="card">
+    <h3>
+      OpenSSL &amp; Cryptographic Provider
+      <span class="badge">Apache 2.0</span>
+    </h3>
+    <p class="meta">
+      Cryptographic backend bundled with SQLCipher (depending on release build) &nbsp;&bull;&nbsp;
+      <a href="https://www.openssl.org/source/license.html" target="_blank" rel="noopener noreferrer">openssl.org/source/license</a>
+    </p>
+    <p>
+      Where included by SQLCipher, this product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit,
+      licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License, Version 2.0</a>.
+      (Where a SQLCipher build uses LibTomCrypt instead, LibTomCrypt is released into the public domain / under The Unlicense.)
+    </p>
+  </div>
+
+  <h2>Apache License 2.0 Components</h2>
+
+  <div class="card">
+    <h3>
+      AndroidX, Kotlin &amp; Supporting Libraries
+      <span class="badge">Apache 2.0</span>
+    </h3>
+    <p class="meta">
+      Full license text:
+      <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">apache.org/licenses/LICENSE-2.0</a>
+    </p>
+    <ul>
+      <li>
+        <strong>AndroidX / Jetpack &amp; Material Components for Compose</strong> (<code>androidx.*</code>, including Compose UI, Foundation, Material 3, Material Icons, Room, WorkManager, Biometric, Navigation, AppCompat, Core, Lifecycle, Activity, Fragment, DocumentFile, and SQLite bindings)<br />
+        Copyright &copy; The Android Open Source Project
+      </li>
+      <li>
+        <strong>Kotlin Standard Library &amp; JetBrains Libraries</strong> (<code>org.jetbrains.kotlin:kotlin-stdlib</code>, <code>org.jetbrains.kotlinx:kotlinx-coroutines-*</code>, <code>org.jetbrains.kotlinx:kotlinx-serialization-*</code>, <code>org.jetbrains:annotations</code>)<br />
+        Copyright &copy; JetBrains s.r.o. and Kotlin Programming Language contributors
+      </li>
+      <li>
+        <strong>Guava ListenableFuture</strong> (<code>com.google.guava:listenablefuture</code>)<br />
+        Copyright &copy; The Guava Authors / Google LLC
+      </li>
+      <li>
+        <strong>JSpecify</strong> (<code>org.jspecify:jspecify</code>)<br />
+        Copyright &copy; The JSpecify Authors
+      </li>
+    </ul>
+    <pre>Licensed under the Apache License, Version 2.0 (the "License");
+you may not use these files except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.</pre>
+  </div>
+
+  <h2>Third-Party SDKs (Optional Cloud Backup)</h2>
+
+  <div class="card">
+    <h3>
+      Google Play Services Auth
+      <span class="badge badge-neutral">Proprietary SDK</span>
+    </h3>
+    <p class="meta">
+      Package: <code>com.google.android.gms:play-services-auth</code> (and transitive <code>play-services-*</code> support modules) &nbsp;&bull;&nbsp;
+      <a href="https://developers.google.com/terms" target="_blank" rel="noopener noreferrer">Google APIs Terms of Service</a>
+    </p>
+    <p>
+      Used strictly for optional user-initiated Google Drive authorization (<code>drive.file</code> scope) when backing up or restoring encrypted vault files.
+      Not used unless you explicitly connect Google Drive.
+    </p>
+  </div>
+
+  <h2>Trademark Notice</h2>
+  <p>
+    Android, Google Play, Google Drive, and the Google logo are trademarks of Google LLC.
+    SQLCipher is a trademark of Zetetic LLC.
+    Secure Notepad is an independent application and is not affiliated with, sponsored by, or endorsed by Google LLC or Zetetic LLC.
+  </p>
+
+  <footer>
+    <a href="./index.html">Home</a> &nbsp;|&nbsp;
+    <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="./terms.html">Terms of Use &amp; Disclaimer</a> &nbsp;|&nbsp;
+    <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a><br />
+    &copy; 2026 Secure Notepad. All rights reserved.
+  </footer>
+</body>
+</html>
