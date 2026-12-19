@@ -4,45 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="fZI2PnK6XJ7xbohiYO7xeVLXQv_pKMGGSy238HeMwuo" />
-  <title>Secure Notepad</title>
+  <title>Secure Notepad — Offline-First Encrypted Notes</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1 { color: #0f3d3e; }
-    h2 { color: #115e59; margin-top: 28px; }
-    .card { background: #f3f4f6; border-radius: 12px; padding: 18px 20px; margin: 20px 0; }
-    a { color: #0f766e; font-weight: 600; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.65;
+      color: #1f2937;
+      background: #ffffff;
+    }
+    h1 { color: #0f3d3e; margin-bottom: 8px; }
+    h2 { color: #115e59; margin-top: 28px; margin-bottom: 10px; }
+    .subtitle { color: #4b5563; font-size: 1.05rem; margin-top: 0; }
+    .card {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 22px 0;
+    }
+    .card h2 { margin-top: 0; }
+    ul { margin: 8px 0 0 0; padding-left: 20px; }
+    li { margin-bottom: 10px; }
+    li:last-child { margin-bottom: 0; }
+    code {
+      font-size: 0.9em;
+      background: #e5e7eb;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    a { color: #0f766e; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { margin: 10px 0 12px 0; }
+    .muted { font-size: 0.92rem; color: #4b5563; margin-top: 8px; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
   </style>
 </head>
 <body>
-  <h1>Secure Notepad</h1>
-  <p>
-    <strong>Secure Notepad</strong> is an offline-first encrypted Android notes application designed to protect your personal notes directly on your device.
-  </p>
+  <header>
+    <h1>Secure Notepad</h1>
+    <p class="subtitle">
+      An offline-first encrypted Android notes application designed to protect your personal notes directly on your device.
+    </p>
+  </header>
 
-  <div class="card">
-    <h2>Key Features</h2>
-    <ul>
-      <li><strong>On-Device Encryption:</strong> Notes are stored locally in an encrypted database on your Android device.</li>
-      <li><strong>Encrypted Google Drive Backup (Optional):</strong> Users can optionally connect their personal Google Drive account to back up and restore encrypted vault snapshots (<code>.enc</code> files encrypted with AES-256-GCM before leaving the device).</li>
-      <li><strong>Zero Developer Servers:</strong> The developer does not host servers or store copies of your notes, passwords, or backup files.</li>
-    </ul>
-  </div>
+  <main>
+    <div class="card">
+      <h2>Key Features</h2>
+      <ul>
+        <li>
+          <strong>On-Device Encryption:</strong> Notes and folders are stored locally on your device in an encrypted SQLite database (<strong>SQLCipher, AES-256</strong>), with database keys protected by <strong>Android Keystore</strong> and optional strong biometric unlock.
+        </li>
+        <li>
+          <strong>Local Backups &amp; Export (Optional):</strong> Export, import, or schedule encrypted <code>.enc</code> backups to a folder you choose using Android's Storage Access Framework. An optional manual unencrypted <code>.json</code> export is also available only when you explicitly select it.
+        </li>
+        <li>
+          <strong>Encrypted Google Drive Backup (Optional):</strong> Optionally connect your personal Google Drive account to back up and restore versioned encrypted vault snapshots (<code>.enc</code> files currently encrypted on your device with <strong>AES-256-GCM</strong> before upload, with hybrid <strong>RSA-2048</strong> key wrapping for scheduled automatic backups while locked).
+        </li>
+        <li>
+          <strong>No Developer Servers &amp; No Tracking SDKs:</strong> The developer does not operate servers or store copies of your notes, passwords, keys, or backup files. The app is designed to operate offline by default and contains no advertising, analytics, crash-reporting, or user-tracking SDKs.
+        </li>
+      </ul>
+    </div>
 
-  <h2>Why Does the App Request Google Drive Access?</h2>
-  <p>
-    When you choose to enable Google Drive backup, the app requests only the limited <code>https://www.googleapis.com/auth/drive.file</code> permission.
-    This allows the app to create and access solely its own backup folder (<strong>"Secure Notepad Backups"</strong>) and the encrypted backup files it creates in your personal Google Drive.
-    It cannot view, read, modify, or delete any other files in your Google Drive, and it never requests access to your email messages or personal contacts.
-  </p>
+    <h2>Why Does the App Request Google Drive Access?</h2>
+    <p>
+      Google Drive is completely optional and is never accessed unless you explicitly choose to connect it inside the app.
+      When enabled, the app requests only the limited <code>https://www.googleapis.com/auth/drive.file</code> permission.
+      This allows the app to create, upload, list, download (for user-initiated restore), and delete solely its own encrypted backup files (<code>.enc</code>) inside its own folder (<strong>&ldquo;Secure Notepad Backups&rdquo;</strong>) in your personal Google Drive.
+    </p>
+    <p>
+      The app cannot view, read, modify, or delete any other files in your Google Drive, and never requests access to your email address, Gmail messages, contacts, or Google profile data.
+      When automatic cloud backups are enabled, older excess backup copies in that folder may be automatically pruned after a newer backup is verified (retaining the latest 5 copies by default).
+    </p>
 
-  <h2>Legal &amp; Support</h2>
-  <p>
-    <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
-    <a href="./terms.html">Terms of Use &amp; Disclaimer</a> &nbsp;|&nbsp;
-    <a href="./licenses.html">Open Source Licenses</a><br />
-    Support &amp; Inquiries: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
-  </p>
+    <h2>Legal &amp; Support</h2>
+    <p class="links">
+      <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="./terms.html">Terms of Use &amp; Disclaimer</a> &nbsp;|&nbsp;
+      <a href="./licenses.html">Open Source Licenses</a>
+    </p>
+    <p>
+      Support &amp; Inquiries: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
+    </p>
+    <p class="muted">
+      Email is used strictly for bug reports, technical questions, and privacy inquiries. Please do not send passwords, encryption keys, backup files, or sensitive note content by email. Because Secure Notepad uses zero-knowledge encryption, we cannot reset forgotten passwords or recover lost or encrypted files.
+    </p>
+  </main>
 
   <footer>
     &copy; 2026 Secure Notepad. All rights reserved.
