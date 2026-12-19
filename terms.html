@@ -6,56 +6,82 @@
   <title>Terms of Use &amp; Disclaimer — Secure Notepad</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1 { color: #0f3d3e; }
-    h2 { color: #115e59; margin-top: 26px; }
+    h1 { color: #0f3d3e; margin-top: 12px; }
+    h2 { color: #115e59; margin-top: 28px; }
+    .nav { font-size: 0.95rem; margin-bottom: 8px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .meta { color: #4b5563; font-size: 0.95rem; margin-top: -8px; }
+    li { margin-bottom: 8px; }
+    code { font-size: 0.9em; background: #e5e7eb; padding: 1px 5px; border-radius: 4px; }
     a { color: #0f766e; font-weight: 600; }
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
   </style>
 </head>
 <body>
-  <p><a href="./">&larr; Back to Home</a> &nbsp;|&nbsp; <a href="./privacy.html">Privacy Policy</a></p>
+  <div class="nav">
+    <a href="./index.html">&larr; Back to Home</a> &nbsp;|&nbsp;
+    <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="./licenses.html">Open Source Licenses</a>
+  </div>
+
   <h1>Terms of Use &amp; Disclaimer — Secure Notepad</h1>
-  <p><strong>Last Updated:</strong> December 15, 2026</p>
+  <p class="meta">Last Updated: December 19, 2026</p>
 
   <p>
-    By downloading, installing, accessing, or using <strong>Secure Notepad</strong>, including confirming acceptance inside the application, you agree to be bound by these Terms of Use. If you do not agree to these terms, do not use the application.
+    By downloading, installing, accessing, or using <strong>Secure Notepad</strong>, including confirming acceptance inside the application, you agree to be bound by these Terms of Use.
+    If you do not agree to these terms, do not use the application.
   </p>
 
   <h2>1. "AS IS" and "AS AVAILABLE" Disclaimer</h2>
   <p>
-    The application and all related features — including local storage, encryption, export/import, and optional Google Drive backup integration — are provided strictly on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis, without warranties of any kind, whether express, implied, or statutory, including without limitation implied warranties of merchantability, fitness for a particular purpose, reliability, availability, accuracy, or non-infringement. The developer does not warrant that the application will be uninterrupted, error-free, or free from data loss.
+    The application and all related features — including local storage, encryption, biometric unlock, export/import, sharing, and optional Google Drive backup integration — are provided strictly on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis, without warranties of any kind, whether express, implied, or statutory, including without limitation implied warranties of merchantability, fitness for a particular purpose, reliability, availability, accuracy, security against every possible threat, or non-infringement.
+    The developer does not warrant that the application will be uninterrupted, error-free, compatible with every device or OS version, or free from data loss.
+    Secure Notepad is <strong>not</strong> intended or certified for high-risk, safety-critical, medical, legal-archive, or emergency environments where data loss or unavailability could cause harm.
   </p>
 
-  <h2>2. Zero-Knowledge Encryption &amp; Password Responsibility</h2>
+  <h2>2. Zero-Knowledge Encryption, Exports &amp; Password Responsibility</h2>
   <p>
-    Secure Notepad encrypts your notes locally on your device and encrypts cloud backup files (<code>.enc</code>) prior to upload. The developer has no access to your device, your notes, your master password, your duress/decoy password, your backup encryption password, or your decryption keys.
+    Secure Notepad encrypts your notes locally on your device (using SQLCipher, AES-256) and encrypts <code>.enc</code> backup files prior to export or upload.
+    The developer has no access to your device, your notes, your master password, your duress/decoy password, your backup encryption password, or your decryption keys.
   </p>
   <ul>
-    <li>You are solely responsible for remembering and safeguarding all passwords and recovery backups.</li>
+    <li>You are solely responsible for choosing, remembering, and safeguarding all passwords (including using strong passwords for exported or cloud-stored backups, as weak or short passwords can be vulnerable to offline guessing) and for maintaining independent recovery copies.</li>
     <li>Forgotten or lost passwords cannot be reset or recovered by the developer under any circumstances, and encrypted data cannot be decrypted without the exact password.</li>
-    <li>Any destructive actions configured or triggered on your device (such as uninstalling the app, clearing app storage, or triggering a vault wipe/duress action) are irreversible and are your sole responsibility.</li>
+    <li>Any destructive actions performed on your device (such as deleting notes, emptying the trash, clearing app storage, or uninstalling the app) are irreversible and are your sole responsibility. Using an optional duress/decoy password opens a separate, isolated decoy vault on your device rather than deleting your primary vault.</li>
+    <li>If you explicitly use the optional <strong>unencrypted JSON export</strong> (<code>.json</code>), copy note text to the clipboard, or share note text to another app, you accept full responsibility for the security and exposure of that unencrypted content once it leaves the encrypted vault.</li>
   </ul>
 
   <h2>3. User Responsibility for Backups &amp; Third-Party Services</h2>
   <p>
-    You assume full and sole responsibility for backing up your data, verifying the integrity and restorability of your backups, and maintaining access to your device and personal Google Drive account. Optional Google Drive synchronization relies on third-party infrastructure (Google Drive) and device network/system conditions outside the developer's control. The developer makes no guarantee regarding backup frequency, successful upload, retention, or future compatibility across operating system or device changes.
+    You assume full and sole responsibility for backing up your data, verifying the integrity and restorability of your backups, and maintaining access to your device and personal Google Drive account.
+    Optional Google Drive synchronization relies on third-party infrastructure (Google Drive) and device network/system conditions outside the developer's control.
+    When automatic Google Drive backups are enabled, the app may automatically delete oldest excess backups inside its backup folder after verifying a newer upload (keeping the latest 5 copies by default).
+    Although encrypted backup files (<code>.enc</code>) use a versioned format, the developer makes no guarantee regarding backup frequency, successful upload, retention, or future compatibility across operating system, application, or device changes.
   </p>
 
-  <h2>4. Limitation of Liability (No Liability for Data Loss)</h2>
+  <h2>4. Limitation of Liability &amp; Indemnity</h2>
   <p>
-    To the maximum extent permitted by applicable law, in no event shall the developer be liable for any direct, indirect, incidental, special, consequential, exemplary, or punitive damages whatsoever — including, without limitation, <strong>any loss of data, loss of notes, corrupted or inaccessible backups, inability to decrypt files, loss of profits, or business interruption</strong> — arising out of or in any way connected with the use or inability to use the application, even if advised of the possibility of such damages. You expressly acknowledge and agree that all risk of data loss rests solely with you as the user.
+    To the maximum extent permitted by applicable law, in no event shall the developer be liable for any direct, indirect, incidental, special, consequential, exemplary, or punitive damages whatsoever — including, without limitation, any loss of data, loss of notes, corrupted or inaccessible backups, inability to decrypt files, unauthorized access resulting from device compromise, weak passwords, or unencrypted exports, loss of profits, or business interruption — arising out of or in any way connected with the use or inability to use the application, even if advised of the possibility of such damages.
+    You expressly acknowledge and agree that all risk of data loss rests solely with you as the user.
+    Nothing in these Terms excludes or limits any liability that cannot legally be excluded or limited under applicable mandatory law.
+  </p>
+  <p>
+    To the extent permitted by applicable law, you agree to indemnify and hold harmless the developer from claims, damages, or expenses arising out of your unlawful use of the application or your breach of these Terms.
   </p>
 
   <h2>5. Intellectual Property, Copyright &amp; Prohibited Use</h2>
   <p>
-    All rights, title, and interest in and to Secure Notepad — including, without limitation, the software, source code, architecture, user interface, visual design, graphics, icons, text, trademarks, and branding — are and shall remain the exclusive property of the developer and are protected by applicable copyright and intellectual property laws. (You retain all ownership rights to the personal note content you create within the app.)
+    All rights, title, and interest in and to Secure Notepad — including, without limitation, the software, source code, architecture, user interface, visual design, graphics, icons, text, trademarks, and branding — are and shall remain the exclusive property of the developer and are protected by applicable copyright and intellectual property laws, <strong>excluding third-party open-source components and SDKs</strong>, which remain the property of their respective owners and are governed by their own licenses (see our <a href="./licenses.html">Open Source Licenses</a> page).
+    (You retain all ownership rights to the personal note content you create within the app.)
   </p>
   <p>
-    Subject to your compliance with these Terms, you are granted a limited, personal, non-exclusive, non-transferable, non-sublicensable, and revocable license to install and use the application solely for its intended lawful purpose. You agree <strong>NOT</strong> to:
+    Subject to your compliance with these Terms, you are granted a limited, personal, non-exclusive, non-transferable, non-sublicensable, and revocable license to install and use the application solely for its intended lawful purpose. You agree NOT to:
   </p>
   <ul>
+    <li>Use the application for any unlawful, fraudulent, or infringing purpose.</li>
     <li>Copy, reproduce, duplicate, republish, distribute, sell, rent, lease, sublicense, or commercially exploit the application or any part thereof.</li>
-    <li>Reverse engineer, decompile, disassemble, decode, extract assets or source code, or attempt to derive the underlying structure or bypass any security features of the application, except to the extent expressly permitted by mandatory applicable law.</li>
+    <li>Reverse engineer, decompile, disassemble, decode, extract assets or source code, or attempt to derive the underlying structure or bypass any security features of the application, except to the extent expressly permitted by mandatory applicable law or by the applicable open-source licenses of included third-party components.</li>
     <li>Modify, adapt, translate, or create derivative works based on the application, or redistribute modified/unofficial copies or clones of the APK.</li>
     <li>Remove, obscure, or alter any copyright, trademark, or proprietary notices displayed in or with the application.</li>
   </ul>
@@ -65,18 +91,29 @@
 
   <h2>6. Changes to the App &amp; Terms</h2>
   <p>
-    The developer reserves the right to update, modify, suspend, or discontinue the application (or any feature thereof) and to revise these Terms of Use at any time. Continued use of the application after updated terms are posted constitutes acceptance of the revised terms.
+    The developer reserves the right to update, modify, suspend, or discontinue the application (or any feature thereof) and to revise these Terms of Use at any time.
+    Continued use of the application after updated terms are posted constitutes acceptance of the revised terms.
   </p>
 
-  <h2>7. In-App Acknowledgment</h2>
+  <h2>7. General Provisions &amp; Governing Law</h2>
+  <ul>
+    <li><strong>Governing Law:</strong> To the maximum extent permitted by applicable law, these Terms shall be governed by and construed in accordance with the applicable laws of the developer's jurisdiction of residence, without regard to conflict-of-law principles. Nothing in these Terms overrides mandatory consumer-protection or data-protection laws applicable in your country of residence.</li>
+    <li><strong>Severability:</strong> If any provision of these Terms is held to be invalid, illegal, or unenforceable, the remaining provisions shall remain in full force and effect.</li>
+    <li><strong>No Waiver:</strong> Failure by the developer to enforce any right or provision of these Terms shall not constitute a waiver of that right or provision.</li>
+    <li><strong>Force Majeure:</strong> The developer shall not be liable for any failure or delay caused by circumstances beyond reasonable control, including third-party service outages, network failures, OS updates, or device malfunctions.</li>
+    <li><strong>Entire Agreement:</strong> These Terms, together with our <a href="./privacy.html">Privacy Policy</a>, constitute the entire agreement between you and the developer regarding your use of Secure Notepad.</li>
+  </ul>
+
+  <h2>8. In-App Acknowledgment</h2>
   <p>
-    Continued use of Secure Notepad and acceptance of the in-app terms confirmation constitute your binding acknowledgment that you understand and accept these Terms of Use, including all intellectual property restrictions and sole responsibility for your data, passwords, and backups.
+    Continued use of Secure Notepad and acceptance of the in-app terms confirmation constitute your binding acknowledgment that you understand and accept these Terms of Use, including all intellectual property restrictions and sole responsibility for your data, passwords, exports, and backups.
   </p>
 
-  <h2>8. Contact</h2>
+  <h2>9. Contact &amp; Support</h2>
   <p>
-    For questions, copyright inquiries, or support regarding these Terms of Use, contact:<br />
-    Email: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
+    For questions, bug reports, copyright inquiries, or support regarding these Terms of Use, contact:<br />
+    Email: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a><br />
+    Please note that we cannot recover forgotten passwords or decrypt lost backup files.
   </p>
 
   <footer>
