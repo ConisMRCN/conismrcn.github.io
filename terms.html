@@ -96,8 +96,7 @@
       Optional Google Drive synchronization relies on third-party infrastructure (Google Drive) and device network/system conditions outside the developer's control.
     </p>
     <p>
-      When automatic Google Drive backups are enabled, the app may automatically delete oldest excess backups inside its backup folder after verifying a newer upload (retaining the latest 5 copies by default).
-      Such automatic pruning occurs without separate per-file confirmation, and the developer is not liable if older working backups are pruned after a newer backup is uploaded (including one containing fewer notes after accidental deletion, or one that later proves corrupted or undecryptable due to user error, incorrect password, or device/service issues).
+      When you explicitly enable automatic pruning for Google Drive backups (disabled by default), the app permanently deletes oldest excess backups inside its backup folder (without moving them to Google Drive Trash) after verifying a newer upload (retaining the latest 5 copies by default). Such automatic pruning occurs without separate per-file confirmation, and the developer is not liable if older working backups are permanently deleted after a newer backup is uploaded (including one containing fewer notes after accidental deletion, or one that later proves corrupted or undecryptable due to user error, incorrect password, or device/service issues).
     </p>
     <p>
       Although encrypted backup files (<code>.enc</code>) use a versioned format, the developer makes no guarantee regarding backup frequency, successful upload, retention, or future compatibility across operating system, application, or device changes.
