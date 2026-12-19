@@ -5,109 +5,174 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Secure Notepad</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1 { color: #0f3d3e; margin-top: 12px; }
-    h2 { color: #115e59; margin-top: 28px; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.65;
+      color: #1f2937;
+      background: #ffffff;
+    }
+    h1 { color: #0f3d3e; margin-top: 12px; margin-bottom: 6px; }
+    h2 { color: #115e59; margin-top: 28px; margin-bottom: 10px; }
     .nav { font-size: 0.95rem; margin-bottom: 8px; }
-    .nav a { text-decoration: none; }
-    .nav a:hover { text-decoration: underline; }
-    .meta { color: #4b5563; font-size: 0.95rem; margin-top: -8px; }
-    .card { background: #f3f4f6; border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
+    .meta { color: #4b5563; font-size: 0.95rem; margin-top: 0; }
+    .card {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    ul { margin: 8px 0 0 0; padding-left: 20px; }
     li { margin-bottom: 8px; }
-    code { font-size: 0.9em; background: #e5e7eb; padding: 1px 5px; border-radius: 4px; }
-    a { color: #0f766e; font-weight: 600; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
+    code {
+      font-size: 0.9em;
+      background: #e5e7eb;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    a { color: #0f766e; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
   </style>
 </head>
 <body>
-  <div class="nav">
+  <nav class="nav" aria-label="Breadcrumb">
     <a href="./index.html">&larr; Back to Home</a> &nbsp;|&nbsp;
     <a href="./terms.html">Terms of Use</a> &nbsp;|&nbsp;
     <a href="./licenses.html">Open Source Licenses</a>
-  </div>
+  </nav>
 
-  <h1>Privacy Policy for Secure Notepad</h1>
-  <p class="meta">Effective Date: December 15, 2026 &nbsp;&bull;&nbsp; Last Updated: December 19, 2026</p>
+  <header>
+    <h1>Privacy Policy for Secure Notepad</h1>
+    <p class="meta">Effective Date: December 15, 2026 &nbsp;&bull;&nbsp; Last Updated: December 19, 2026</p>
+  </header>
 
-  <p>
-    This Privacy Policy explains how <strong>Secure Notepad</strong> handles your data. Your privacy is core to the design of this app.
-  </p>
+  <main>
+    <p>
+      This Privacy Policy explains how <strong>Secure Notepad</strong> handles your information. Your privacy is central to the design of the application.
+    </p>
 
-  <h2>1. Information We Collect &amp; Local-Only Storage</h2>
-  <p>
-    We do not collect, transmit, or store your personal notes, passwords, or personal data on developer-owned servers.
-    The app is designed to work completely offline by default and contains <strong>no advertisements, no analytics, no crash-reporting SDKs, no third-party tracking libraries</strong>, and disables automatic background downloads of third-party emoji fonts.
-  </p>
-  <ul>
-    <li><strong>Local Encrypted Database:</strong> All notes and folders are stored locally on your device in an encrypted SQLite database (<strong>SQLCipher, AES-256</strong>), with encryption keys protected by <strong>Android Keystore</strong>.</li>
-    <li><strong>Optional Duress / Decoy Vault:</strong> If you configure a duress/decoy password, it opens a separate, isolated encrypted decoy vault stored solely on your device. Decoy session changes never access or transmit your primary vault.</li>
-    <li><strong>Local Backups &amp; Exports:</strong> If you export, import, or schedule encrypted backups, <code>.enc</code> files are written strictly to the folder you select via Android's Storage Access Framework. If you explicitly choose the optional unencrypted <strong>plain JSON export</strong> (<code>.json</code>), that file is written unencrypted to your chosen location and is no longer protected by the app.</li>
-    <li><strong>Clipboard &amp; Sharing:</strong> If you explicitly copy note content to the system clipboard, the app schedules automatic clipboard clearing after 45 seconds where supported by Android; while on the clipboard, content may be accessible to your keyboard or other apps according to your OS version. If you explicitly share a note to another app, that text leaves Secure Notepad and is governed by the receiving app's privacy policy.</li>
-  </ul>
+    <h2>1. Information We Collect &amp; Local-Only Storage</h2>
+    <p>
+      We do not collect, transmit, or store your personal notes, passwords, encryption keys, or personal data on developer-owned servers.
+      The app is designed to operate offline by default, contains <strong>no advertising, analytics, crash-reporting, or user-tracking SDKs</strong>, and configures the app to disable automatic background downloads of third-party emoji fonts where supported by the device.
+    </p>
+    <p>
+      While the developer does not embed analytics, advertising, or crash-reporting SDKs and does not receive telemetry data, the Android operating system, Google Play, and (if you connect cloud backup) Google Play Services may independently process technical data (such as IP addresses, request timestamps, or OS-level crash/ANR diagnostics) according to your device settings and Google's own privacy policy.
+    </p>
+    <ul>
+      <li>
+        <strong>Local Encrypted Database:</strong> All notes and folders are stored locally on your device in an encrypted SQLite database (currently <strong>SQLCipher, AES-256</strong>), with database keys protected by <strong>Android Keystore</strong>. Android Auto Backup is disabled in the app's manifest so your vault files are not automatically uploaded by the OS backup service.
+      </li>
+      <li>
+        <strong>Optional Duress / Decoy Vault:</strong> If you configure a duress/decoy password, it opens a separate, isolated encrypted decoy vault stored solely on your device. Changes made in a decoy session never access, modify, or transmit your primary vault.
+      </li>
+      <li>
+        <strong>Local Backups &amp; Exports:</strong> If you export, import, or schedule encrypted backups, <code>.enc</code> files are written strictly to the folder you select via Android's Storage Access Framework. If you explicitly choose the optional manual <strong>unencrypted JSON export</strong> (<code>.json</code>), that file is written unencrypted to your chosen location and is no longer protected by the app.
+      </li>
+      <li>
+        <strong>Clipboard &amp; Sharing:</strong> If you explicitly copy note content to the system clipboard, the app attempts to schedule automatic clipboard clearing after approximately 45 seconds where supported by Android; while on the clipboard, content may be accessible to your keyboard or other apps depending on your OS version (and scheduled clearing may not occur if the OS terminates the app beforehand). If you explicitly share a note to another app, that text leaves Secure Notepad and is governed by the receiving app's privacy policy.
+      </li>
+    </ul>
 
-  <h2>2. Optional Biometric Authentication</h2>
-  <p>
-    If you enable biometric unlock, authentication is handled strictly by Android's built-in <strong>BiometricPrompt</strong> framework (strong biometrics only) bound to a dedicated key in <strong>Android Keystore</strong>.
-    Secure Notepad never accesses, reads, stores, or transmits your fingerprint or other biometric data.
-  </p>
+    <h2>2. Optional Biometric Authentication</h2>
+    <p>
+      If you enable biometric unlock, authentication is handled strictly by Android's built-in <strong>BiometricPrompt</strong> framework (strong biometrics only) bound to a dedicated key in <strong>Android Keystore</strong>.
+      Secure Notepad never accesses, reads, stores, or transmits your fingerprint or other biometric data.
+    </p>
 
-  <h2>3. Optional Google Drive Backup &amp; Google User Data</h2>
-  <p>
-    Secure Notepad does not access Google services unless you explicitly choose to connect your Google Drive account inside the app:
-  </p>
-  <ul>
-    <li><strong>Scope Requested:</strong> The app uses Google Play Services Auth to request only the limited <code>https://www.googleapis.com/auth/drive.file</code> scope.</li>
-    <li><strong>How Google Data Is Used:</strong> Access is used solely to upload, list, download (for user-initiated restore), and delete the app's own encrypted backup files (<code>.enc</code>) inside the <strong>"Secure Notepad Backups"</strong> folder in your personal Google Drive. When automatic cloud backups run, the app may also automatically delete older excess backups in that folder after verifying that the newest backup was uploaded (retaining the latest 5 copies by default).</li>
-    <li><strong>Client-Side Encryption:</strong> Versioned backup files (<code>.enc</code>) are encrypted on your device using <strong>AES-256-GCM</strong> with keys derived from your chosen backup password before being uploaded to your Google Drive (with hybrid <strong>RSA-2048</strong> key wrapping used when scheduled automatic backups run while the vault is locked).</li>
-    <li><strong>No Other Drive or Account Access:</strong> The app does not access any other files or folders in your Google Drive, and never requests access to your email address, Gmail messages, contacts, or other Google profile data.</li>
-  </ul>
+    <h2>3. Optional Google Drive Backup &amp; Google User Data</h2>
+    <p>
+      Secure Notepad does not access Google Drive unless you explicitly choose to connect your Google Drive account inside the app:
+    </p>
+    <ul>
+      <li>
+        <strong>Scope Requested:</strong> The app uses Google Play Services Auth to request only the limited <code>https://www.googleapis.com/auth/drive.file</code> scope.
+      </li>
+      <li>
+        <strong>How Google Data Is Used:</strong> Access is used solely to create, upload, list, download (for user-initiated restore), and delete the app's own encrypted backup files (<code>.enc</code>) inside the <strong>&ldquo;Secure Notepad Backups&rdquo;</strong> folder in your personal Google Drive. When automatic cloud backups run, the app may automatically delete older excess backups in that folder after verifying that the newest backup was uploaded (retaining the latest 5 copies by default).
+      </li>
+      <li>
+        <strong>Client-Side Encryption:</strong> Versioned backup files (<code>.enc</code>) are currently encrypted on your device using <strong>AES-256-GCM</strong> with keys derived from your chosen backup password before upload. When scheduled automatic backups run while the vault is locked, the app currently uses hybrid <strong>RSA-2048</strong> key wrapping; the RSA key pair is generated and stored solely on your device (and if lost after a reset or uninstall, your encrypted backups can still be decrypted using your backup password).
+      </li>
+      <li>
+        <strong>No Other Drive or Account Access:</strong> The app does not access any other files or folders in your Google Drive, and never requests access to your email address, Gmail messages, contacts, or other Google profile data.
+      </li>
+    </ul>
 
-  <h2>4. Data Sharing, Sale, and AI Training</h2>
-  <p>
-    We do not sell, rent, share, or transfer your data or Google user data to third parties, advertisers, or data brokers, and we do not use your data to train machine learning or AI models.
-  </p>
-  <div class="card">
-    Secure Notepad's use and transfer of information received from Google APIs will adhere to the
-    <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
-    including the Limited Use requirements.
-  </div>
+    <h2>4. Data Sharing, Sale, and AI Training</h2>
+    <p>
+      We do not sell, rent, share, or transfer your data or Google user data to third parties, advertisers, or data brokers, and we do not use your data to train machine learning or AI models.
+    </p>
+    <div class="card">
+      Secure Notepad's use and transfer to any other app of information received from Google APIs will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+      <br /><br />
+      Optional Google Drive storage and Google Play Services authentication are provided by Google LLC and are governed by
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and
+      <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+    </div>
 
-  <h2>5. Data Retention, Deletion &amp; Revoking Access</h2>
-  <p>You remain in complete control of your data at all times:</p>
-  <ul>
-    <li><strong>Local Data:</strong> Your notes remain exclusively on your device until you delete them (and empty the trash), clear the app's storage, or uninstall the app.</li>
-    <li><strong>Google Drive &amp; Revoking Access:</strong> You can delete encrypted backup files or disconnect Google Drive directly from the app's backup screen. When you disconnect in-app, Secure Notepad sends a best-effort OAuth 2.0 token revocation request to Google (over HTTPS POST) and clears the local token and connection state. You can also revoke the app's access at any time from your
-      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.</li>
-    <li><strong>Support Emails:</strong> If you contact us by email, we receive your email address and message solely to respond to your inquiry and provide support. We do not sell or share support emails, we keep them only as long as necessary to resolve your request (unless retention is required by law), and you may request deletion at any time.</li>
-    <li><strong>No Server Copies:</strong> Because the developer does not store your notes, backups, or encryption passwords on any server, we cannot restore deleted data, retrieve lost backups, or recover forgotten passwords. For full details on user responsibility and limitation of liability, please review our <a href="./terms.html">Terms of Use</a>.</li>
-  </ul>
+    <h2>5. Data Retention, Deletion &amp; Revoking Access</h2>
+    <p>You remain in control of your data at all times:</p>
+    <ul>
+      <li>
+        <strong>Local Data:</strong> Your notes remain exclusively on your device until you delete them (and empty the trash), clear the app's storage, or uninstall the app.
+      </li>
+      <li>
+        <strong>Google Drive &amp; Revoking Access:</strong> You can delete encrypted backup files or disconnect Google Drive directly from the app's backup screen. When you disconnect in-app, Secure Notepad sends a best-effort OAuth 2.0 token revocation request to Google over HTTPS POST and clears the local token and connection state. You can also revoke the app's access at any time from your
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.
+      </li>
+      <li>
+        <strong>Support Emails:</strong> You are under no legal obligation to contact us or provide personal information; doing so is entirely voluntary (though without your email address we cannot respond to your inquiry). If you email us, your email address and message are processed through our email provider (Google LLC / Gmail) solely to respond to and resolve your request. We do not sell or share support emails, we retain them only as long as necessary to handle your inquiry (unless retention is required by law), and you may request deletion at any time.
+        <strong>Please do NOT send passwords, encryption keys, backup files, or sensitive note content by email.</strong>
+      </li>
+      <li>
+        <strong>No Server Copies:</strong> Because the developer does not store your notes, backups, or encryption passwords on any server, we cannot restore deleted data, retrieve lost backups, or recover forgotten passwords. For details on user responsibility and limitation of liability, please review our <a href="./terms.html">Terms of Use</a>.
+      </li>
+    </ul>
 
-  <h2>6. Privacy Rights (EEA / UK / California &amp; Other Regions)</h2>
-  <p>
-    Because Secure Notepad does not store your notes or personal data on developer servers, you can exercise access, export, correction, and deletion rights directly inside the app on your device (and in your personal Google Drive if connected).
-    For any personal data contained in support emails you sent us, you may contact us at <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a> to request access, correction, or deletion.
-    Depending on your jurisdiction, you may also have the right to lodge a complaint with your local data protection authority.
-  </p>
+    <h2>6. Privacy Rights (EEA / UK / California &amp; Other Regions)</h2>
+    <p>
+      Because Secure Notepad does not store your notes or personal data on developer servers, you can exercise access, export, correction, and deletion rights directly inside the app on your device (and in your personal Google Drive if connected).
+      For any personal data contained in support emails you sent us, you may contact <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a> to request access, correction, or deletion.
+      Depending on your jurisdiction, you may also have the right to lodge a complaint with your local data protection authority.
+    </p>
 
-  <h2>7. Children's Privacy</h2>
-  <p>
-    Secure Notepad is not directed to children under the age of 13 (or the applicable minimum age in your jurisdiction), and we do not knowingly collect personal information from children.
-    If you believe a child has provided personal information to us (for example, via a support email), please contact us so we can promptly delete it.
-  </p>
+    <h2>7. Children's Privacy</h2>
+    <p>
+      Secure Notepad is not directed to children under the age of 13 (or the applicable minimum age in your jurisdiction), and we do not knowingly collect personal information from children.
+      If you believe a child has provided personal information to us (for example, via a support email), please contact us so we can promptly delete it.
+    </p>
 
-  <h2>8. Changes to This Privacy Policy</h2>
-  <p>
-    We may update this Privacy Policy from time to time to reflect changes in the application or legal requirements.
-    Any updates will be posted on this page with an updated "Last Updated" date.
-  </p>
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in the application or legal requirements.
+      For material changes, we will make reasonable efforts to provide notice inside the application or on this website prior to the changes taking effect.
+      Any updates will be posted on this page with an updated &ldquo;Last Updated&rdquo; date.
+    </p>
 
-  <h2>9. Contact Us</h2>
-  <p>
-    If you have any questions, privacy requests, or support inquiries, please contact us at:<br />
-    Email: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
-  </p>
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have any questions, privacy requests, or support inquiries, please contact us at:<br />
+      Email: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>
+    </p>
+  </main>
 
   <footer>
+    <a href="./index.html">Home</a> &nbsp;|&nbsp;
+    <a href="./terms.html">Terms of Use &amp; Disclaimer</a> &nbsp;|&nbsp;
+    <a href="./licenses.html">Open Source Licenses</a><br />
     &copy; 2026 Secure Notepad. All rights reserved.
   </footer>
 </body>
