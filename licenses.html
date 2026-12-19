@@ -3,60 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Open Source Licenses &amp; Credits — Secure Notepad</title>
+  <meta name="description" content="Open Source Licenses, third-party notices, and trademark attributions for Secure Notepad." />
+  <meta name="referrer" content="no-referrer" />
+  <title>Open Source Licenses – Secure Notepad</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1 { color: #0f3d3e; margin-top: 12px; }
-    h2 { color: #115e59; margin-top: 28px; margin-bottom: 10px; }
-    h3 { color: #0f3d3e; margin: 0 0 6px 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .back-link { display: inline-block; margin-bottom: 8px; font-size: 0.95rem; text-decoration: none; }
-    .back-link:hover { text-decoration: underline; }
-    .card { background: #f3f4f6; border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
-    .badge { background: #ccfbf1; color: #115e59; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-    .badge-neutral { background: #e5e7eb; color: #374151; }
-    .meta { font-size: 0.92rem; color: #4b5563; margin: 4px 0 12px 0; }
-    pre {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #374151;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-      margin: 12px 0 0 0;
+    :root {
+      color-scheme: light;
     }
-    ul { margin: 8px 0 0 0; padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    code { font-size: 0.88em; background: #e5e7eb; padding: 1px 5px; border-radius: 4px; }
-    a { color: #0f766e; font-weight: 600; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.92rem; color: #4b5563; }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.65;
+      color: #1f2937;
+      background: #ffffff;
+    }
+    .nav {
+      font-size: 0.95em;
+      margin-bottom: 24px;
+      color: #4b5563;
+    }
+    h1 {
+      color: #0f3d3e;
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+    h2 {
+      color: #115e59;
+      font-size: 1.35rem;
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    h3 {
+      color: #0f3d3e;
+      font-size: 1.08rem;
+      margin: 0 0 4px;
+    }
+    p {
+      margin: 0 0 14px;
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    a {
+      color: #0f766e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: #e5e7eb;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #111827;
+      word-break: break-word;
+    }
+    .meta-date {
+      color: #4b5563;
+      font-size: 0.95em;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #f3f4f6;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      margin: 16px 0;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f3d3e;
+      background: #ccfbf1;
+      border: 1px solid #99f6e4;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pkg-meta {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+    .license-pre {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #1f2937;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      word-break: break-word;
+    }
+    details {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #0f766e;
+      font-size: 0.95rem;
+      list-style-position: inside;
+    }
+    summary:hover,
+    summary:focus-visible {
+      text-decoration: underline;
+    }
+    details[open] summary {
+      margin-bottom: 10px;
+    }
+    .notice-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .sep {
+      margin: 0 8px;
+      color: #9ca3af;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.9em;
+      color: #4b5563;
+    }
+    footer p {
+      margin: 0 0 8px;
+    }
   </style>
 </head>
 <body>
-  <a class="back-link" href="./index.html">&larr; Back to Secure Notepad</a>
-  <h1>Open Source Licenses &amp; Credits</h1>
-  <p>
-    <strong>Secure Notepad</strong> makes use of the following open-source software and third-party components in its Android release build.
-    We are grateful to the maintainers and contributors of these projects. Each component remains the property of its respective copyright holder and is governed by its own license terms.
-  </p>
+  <header>
+    <nav class="nav" aria-label="Breadcrumb">
+      <a href="./index.html">&larr; Back to Home</a>
+      <span class="sep">|</span>
+      <a href="./privacy.html">Privacy Policy</a>
+      <span class="sep">|</span>
+      <a href="./terms.html">Terms of Use</a>
+    </nav>
+    <h1>Open Source Licenses &amp; Credits</h1>
+    <p class="meta-date">Effective Date: December 15, 2026 &bull; Last Updated: December 19, 2026</p>
+  </header>
 
-  <h2>Database &amp; Encryption</h2>
-
-  <div class="card">
-    <h3>
-      SQLCipher for Android (Community Edition)
-      <span class="badge">BSD-3-Clause</span>
-    </h3>
-    <p class="meta">
-      Package: <code>net.zetetic:sqlcipher-android</code> &nbsp;&bull;&nbsp;
-      <a href="https://www.zetetic.net/sqlcipher/" target="_blank" rel="noopener noreferrer">zetetic.net/sqlcipher</a>
+  <main>
+    <p>
+      Secure Notepad incorporates the following open-source software and third-party components in its
+      Android release build. We are grateful to the maintainers and contributors of these projects.
+      Each component remains the property of its respective copyright holder and is governed solely by
+      its own license terms.
     </p>
-    <p>Used for local AES-256 full-database encryption of the SQLite vault on your device.</p>
-    <pre>Copyright (c) 2008-2026, ZETETIC LLC
+
+    <h2>Database &amp; Encryption</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>SQLCipher for Android (Community Edition)</h3>
+        <span class="badge">BSD-3-Clause</span>
+      </div>
+      <p class="pkg-meta">
+        <code>net.zetetic:sqlcipher-android</code> &bull;
+        <a href="https://www.zetetic.net/sqlcipher/license/" target="_blank" rel="noopener noreferrer">License &amp; Info</a>
+      </p>
+      <p>
+        Used for local AES-256 full-database encryption of the SQLite vault stored on your device.
+      </p>
+      <pre class="license-pre">Copyright (c) 2008-2026, ZETETIC LLC
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -80,108 +228,355 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
 ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
-  </div>
+    </div>
 
-  <div class="card">
-    <h3>
-      SQLite
-      <span class="badge">Public Domain</span>
-    </h3>
-    <p class="meta">
-      Underlying database engine bundled via SQLCipher &nbsp;&bull;&nbsp;
-      <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">sqlite.org/copyright</a>
-    </p>
-    <p>SQLite source code is dedicated to the public domain by its authors.</p>
-  </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>SQLite &amp; SQLite Android Bindings</h3>
+        <span class="badge">Public Domain</span>
+      </div>
+      <p class="pkg-meta">
+        Statically bundled within SQLCipher &bull;
+        <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">sqlite.org/copyright.html</a>
+      </p>
+      <p>
+        The embedded relational database engine and Android binding layer bundled inside
+        <code>sqlcipher-android</code>.
+      </p>
+      <pre class="license-pre">The author disclaims copyright to this source code. This product includes
+software developed by the SQLite Project.</pre>
+    </div>
 
-  <div class="card">
-    <h3>
-      OpenSSL &amp; Cryptographic Provider
-      <span class="badge">Apache 2.0</span>
-    </h3>
-    <p class="meta">
-      Cryptographic backend bundled with SQLCipher (depending on release build) &nbsp;&bull;&nbsp;
-      <a href="https://www.openssl.org/source/license.html" target="_blank" rel="noopener noreferrer">openssl.org/source/license</a>
-    </p>
+    <div class="card">
+      <div class="card-header">
+        <h3>LibTomCrypt</h3>
+        <span class="badge">Public Domain / The Unlicense</span>
+      </div>
+      <p class="pkg-meta">
+        Statically bundled within SQLCipher (crypto provider) &bull;
+        <a href="https://www.libtom.net/" target="_blank" rel="noopener noreferrer">libtom.net</a>
+      </p>
+      <p>
+        The cryptographic toolkit statically linked into SQLCipher for Android to provide symmetric
+        encryption, hashing, HMAC, key derivation, and related cryptographic primitives. LibTomCrypt is
+        dedicated to the public domain and released under The Unlicense, and is provided &ldquo;AS IS&rdquo;
+        without warranty of any kind, express or implied.
+      </p>
+    </div>
+
+    <h2>Apache License 2.0 Components</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Core Android, Kotlin &amp; Supporting Libraries</h3>
+        <span class="badge">Apache License 2.0</span>
+      </div>
+      <p class="pkg-meta">
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">apache.org/licenses/LICENSE-2.0</a>
+      </p>
+      <p>The following component families are licensed under the Apache License, Version 2.0:</p>
+      <ul>
+        <li>
+          <strong>AndroidX, Jetpack &amp; Material Components for Compose</strong> (<code>androidx.*</code>,
+          including Core, AppCompat, Activity, Fragment, Lifecycle, Navigation, Compose UI &amp; Foundation,
+          Material 3, Material Icons, Room, SQLite, WorkManager, Biometric, DocumentFile, Graphics,
+          SavedState, Startup, Tracing, ProfileInstaller, Autofill, and Emoji2 libraries) &mdash;
+          <em>Copyright &copy; The Android Open Source Project.</em>
+        </li>
+        <li>
+          <strong>Kotlin Standard Library &amp; JetBrains Libraries</strong>
+          (<code>org.jetbrains.kotlin:kotlin-stdlib*</code>,
+          <code>org.jetbrains.kotlinx:kotlinx-coroutines-*</code>,
+          <code>org.jetbrains.kotlinx:kotlinx-serialization-*</code>, and
+          <code>org.jetbrains:annotations</code>) &mdash;
+          <em>Copyright &copy; JetBrains s.r.o. and Kotlin Programming Language contributors.</em>
+        </li>
+        <li>
+          <strong>Guava ListenableFuture</strong> (<code>com.google.guava:listenablefuture</code>) &mdash;
+          <em>Copyright &copy; The Guava Authors / Google LLC.</em>
+        </li>
+        <li>
+          <strong>JSpecify</strong> (<code>org.jspecify:jspecify</code>) &mdash;
+          <em>Copyright &copy; The JSpecify Authors.</em>
+        </li>
+      </ul>
+      <p>
+        Licensed under the Apache License, Version 2.0 (the &ldquo;License&rdquo;); you may not use these
+        files except in compliance with the License. You may obtain a copy of the License at
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">https://www.apache.org/licenses/LICENSE-2.0</a>.
+        Unless required by applicable law or agreed to in writing, software distributed under the License
+        is distributed on an &ldquo;AS IS&rdquo; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+        either express or implied. See the License for the specific language governing permissions and
+        limitations under the License.
+      </p>
+      <p class="pkg-meta">
+        Note: No separate component <code>NOTICE</code> files are bundled in the release runtime artifacts
+        for the Apache 2.0 libraries listed above.
+      </p>
+
+      <details>
+        <summary>View full Apache License, Version 2.0 text</summary>
+        <pre class="license-pre">                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or indirect patent infringement, then any patent licenses granted
+      to You under this License for that Work shall terminate as of the
+      date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display arising from the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices that You distribute along with the Derivative Works
+          as a separate account, provided that such additional notices
+          do not modify the License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement that You may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the copyright notice in Section 4(c).
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR
+      NON-INFRINGEMENT. You are solely responsible for the entire risk as
+      to the distribution of the Work and your use of the Work.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in contract, strict liability, or tort (including negligence
+      or otherwise) arising in any way out of the use of the Work, even if
+      advised of the possibility of such damages, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any kind arising out of the
+      use or inability to use the Work (including but not limited to damages
+      for loss of data, profits, or goodwill).
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to enclose
+      this License, and support, warranty, or indemnity obligations,
+      and/or contact them via electronic or other means, provided that You
+      accept full responsibility for such obligations and not in any way
+      imply the original Legal Entity or Contributor to be responsible for
+      such obligations.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment format for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+      either express or implied.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre>
+      </details>
+    </div>
+
+    <h2>Third-Party Proprietary SDKs</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Google Play Services Auth</h3>
+        <span class="badge">Proprietary SDK</span>
+      </div>
+      <p class="pkg-meta">
+        <code>com.google.android.gms:play-services-auth</code> (and transitive
+        <code>play-services-*</code> libraries: <code>auth-api-phone</code>, <code>auth-base</code>,
+        <code>base</code>, <code>basement</code>, <code>fido</code>, and <code>tasks</code>)
+      </p>
+      <p>
+        Used exclusively when a user voluntarily connects a Google account to authorize optional
+        encrypted Google Drive backups. This SDK is not open source and is governed by Google&rsquo;s
+        applicable terms and policies:
+      </p>
+      <ul>
+        <li>
+          <a href="https://developer.android.com/studio/terms" target="_blank" rel="noopener noreferrer">Android Software Development Kit License Agreement</a>
+        </li>
+        <li>
+          <a href="https://developers.google.com/terms" target="_blank" rel="noopener noreferrer">Google APIs Terms of Service</a>
+        </li>
+        <li>
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Trademark Notice</h2>
+
+    <div class="notice-box">
+      <p>
+        <strong>Android</strong>, <strong>Google Play</strong>, <strong>Google Drive</strong>,
+        <strong>Gmail</strong>, <strong>Material Design</strong>, and the Google logo are trademarks of
+        Google LLC.
+      </p>
+      <p>
+        <strong>SQLCipher</strong> is a registered trademark of Zetetic LLC.
+      </p>
+      <p>
+        <strong>Kotlin</strong> and the Kotlin logo are trademarks of JetBrains s.r.o. and the Kotlin
+        Foundation.
+      </p>
+      <p>
+        All other trademarks, service marks, trade names, and product names referenced in this notice or
+        within the app are the property of their respective owners. Secure Notepad is an independent
+        application and is not affiliated with, endorsed by, or sponsored by Google LLC, Zetetic LLC,
+        JetBrains s.r.o., or any other third-party project or company listed above.
+      </p>
+    </div>
+
+    <h2>Attribution &amp; License Inquiries</h2>
     <p>
-      Where included by SQLCipher, this product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit,
-      licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License, Version 2.0</a>.
-      (Where a SQLCipher build uses LibTomCrypt instead, LibTomCrypt is released into the public domain / under The Unlicense.)
+      If you believe any open-source attribution, copyright notice, or license text requires correction
+      or update, please contact
+      <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a>. Please do not send passwords,
+      encryption keys, backup files, or note contents by email.
     </p>
-  </div>
-
-  <h2>Apache License 2.0 Components</h2>
-
-  <div class="card">
-    <h3>
-      AndroidX, Kotlin &amp; Supporting Libraries
-      <span class="badge">Apache 2.0</span>
-    </h3>
-    <p class="meta">
-      Full license text:
-      <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">apache.org/licenses/LICENSE-2.0</a>
-    </p>
-    <ul>
-      <li>
-        <strong>AndroidX / Jetpack &amp; Material Components for Compose</strong> (<code>androidx.*</code>, including Compose UI, Foundation, Material 3, Material Icons, Room, WorkManager, Biometric, Navigation, AppCompat, Core, Lifecycle, Activity, Fragment, DocumentFile, and SQLite bindings)<br />
-        Copyright &copy; The Android Open Source Project
-      </li>
-      <li>
-        <strong>Kotlin Standard Library &amp; JetBrains Libraries</strong> (<code>org.jetbrains.kotlin:kotlin-stdlib</code>, <code>org.jetbrains.kotlinx:kotlinx-coroutines-*</code>, <code>org.jetbrains.kotlinx:kotlinx-serialization-*</code>, <code>org.jetbrains:annotations</code>)<br />
-        Copyright &copy; JetBrains s.r.o. and Kotlin Programming Language contributors
-      </li>
-      <li>
-        <strong>Guava ListenableFuture</strong> (<code>com.google.guava:listenablefuture</code>)<br />
-        Copyright &copy; The Guava Authors / Google LLC
-      </li>
-      <li>
-        <strong>JSpecify</strong> (<code>org.jspecify:jspecify</code>)<br />
-        Copyright &copy; The JSpecify Authors
-      </li>
-    </ul>
-    <pre>Licensed under the Apache License, Version 2.0 (the "License");
-you may not use these files except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.</pre>
-  </div>
-
-  <h2>Third-Party SDKs (Optional Cloud Backup)</h2>
-
-  <div class="card">
-    <h3>
-      Google Play Services Auth
-      <span class="badge badge-neutral">Proprietary SDK</span>
-    </h3>
-    <p class="meta">
-      Package: <code>com.google.android.gms:play-services-auth</code> (and transitive <code>play-services-*</code> support modules) &nbsp;&bull;&nbsp;
-      <a href="https://developers.google.com/terms" target="_blank" rel="noopener noreferrer">Google APIs Terms of Service</a>
-    </p>
-    <p>
-      Used strictly for optional user-initiated Google Drive authorization (<code>drive.file</code> scope) when backing up or restoring encrypted vault files.
-      Not used unless you explicitly connect Google Drive.
-    </p>
-  </div>
-
-  <h2>Trademark Notice</h2>
-  <p>
-    Android, Google Play, Google Drive, and the Google logo are trademarks of Google LLC.
-    SQLCipher is a trademark of Zetetic LLC.
-    Secure Notepad is an independent application and is not affiliated with, sponsored by, or endorsed by Google LLC or Zetetic LLC.
-  </p>
+  </main>
 
   <footer>
-    <a href="./index.html">Home</a> &nbsp;|&nbsp;
-    <a href="./privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
-    <a href="./terms.html">Terms of Use &amp; Disclaimer</a> &nbsp;|&nbsp;
-    <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a><br />
-    &copy; 2026 Secure Notepad. All rights reserved.
+    <p>
+      <a href="./index.html">Home</a>
+      <span class="sep">|</span>
+      <a href="./privacy.html">Privacy Policy</a>
+      <span class="sep">|</span>
+      <a href="./terms.html">Terms of Use</a>
+    </p>
+    <p>Support &amp; Inquiries: <a href="mailto:conismrcn@gmail.com">conismrcn@gmail.com</a></p>
+    <p>&copy; 2026 Secure Notepad. All rights reserved.</p>
   </footer>
 </body>
 </html>
